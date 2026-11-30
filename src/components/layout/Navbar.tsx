@@ -78,7 +78,7 @@ const Navbar = ({ isReaderMode = false }) => {
                 {nav.id.startsWith('/') ? (
                   <Link href={nav.id} className="text-[16px] tracking-tight">{nav.title}</Link>
                 ) : (
-                  <a href={`#${nav.id}`} className="text-[16px] tracking-tight flex items-start">
+                  <a href={isReaderMode ? `/#${nav.id}` : `#${nav.id}`} className="text-[16px] tracking-tight flex items-start">
                     {nav.title}
                     {nav.count && (
                       <span className={`text-xs ml-1.5 mt-0.5 opacity-60 group-hover:opacity-100 font-mono transition-opacity`}>
@@ -97,7 +97,7 @@ const Navbar = ({ isReaderMode = false }) => {
           <ThemeToggle />
           
           <a
-            href="#contact"
+            href={isReaderMode ? "/#contact" : "#contact"}
             className={`hidden sm:flex items-center gap-2 px-6 py-2.5 rounded-none text-sm font-semibold transition-all duration-300 shadow-md hover:scale-[1.02] ${isReaderMode
                 ? 'bg-black text-white hover:bg-gray-800 hover:shadow-lg'
                 : 'bg-text-primary text-bg hover:opacity-90 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]'
@@ -127,7 +127,7 @@ const Navbar = ({ isReaderMode = false }) => {
                     {nav.id.startsWith('/') ? (
                       <Link href={nav.id}>{nav.title}</Link>
                     ) : (
-                      <a href={`#${nav.id}`}>
+                      <a href={isReaderMode ? `/#${nav.id}` : `#${nav.id}`}>
                         {nav.title} {nav.count && <span className="text-xs opacity-50 font-mono">[{nav.count}]</span>}
                       </a>
                     )}

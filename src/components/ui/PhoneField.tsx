@@ -119,7 +119,7 @@ const PhoneField = <T extends string>({
             onChange={(e) => updateField(phoneName, e.target.value)}
             required={required}
             placeholder="Phone Number"
-            className="bg-surface py-3 px-4 text-text-primary rounded-none outline-none border border-border focus:border-text-primary transition-all font-light w-full placeholder-text-secondary/50 h-full"
+            className="bg-surface py-3 px-4 text-text-primary rounded-none outline-none border border-border focus:border-text-primary transition-all font-normal w-full placeholder-text-secondary/50 h-full"
           />
         </div>
       </div>

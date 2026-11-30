@@ -377,7 +377,7 @@ const About = () => {
           </h2>
         </div>
 
-        <p className="about-intro text-text-secondary text-[16px] sm:text-[18px] leading-[1.8] font-light max-w-3xl mt-6" style={{ opacity: 0, transform: "translateY(20px)" }}>
+        <p className="about-intro text-text-secondary text-[16px] sm:text-[18px] leading-[1.8] font-normal max-w-3xl mt-6" style={{ opacity: 0, transform: "translateY(20px)" }}>
           I help companies ship <strong className="text-text-primary font-medium">AI-powered products</strong> faster
           through full-stack engineering, AI automation, and intelligent workflows — handling the
           technical complexity so you can focus on growth.

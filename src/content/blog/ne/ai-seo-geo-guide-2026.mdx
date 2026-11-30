@@ -1,74 +1,85 @@
 ---
-title: "AI SEO र GEO सन् २०२६ मा: ChatGPT, Gemini, र AI Overviews बाट कसरी उद्धृत हुने"
+title: "AI SEO र GEO सन् २०२६ मा: ChatGPT, Gemini र Google AI Overviews बाट कसरी उद्धृत हुने"
 date: "2026-08-13"
-summary: "Generative Engine Optimization (GEO) वास्तवमा कसरी काम गर्छ: किन AI crawlers तपाईंको साइट पढ्न सक्दैनन्, कुन paragraph उद्धृत हुन्छ, र तपाईंको brand लाई AI-generated जवाफहरूमा उल्लेख गराउने प्राविधिक checklist।"
+updated: "2026-11-30"
+summary: "Generative Engine Optimization (GEO) कसरी काम गर्छ: Cloudflare र robots.txt मा AI crawler जाँच, llms.txt को प्रयोग, उद्धृत हुने paragraph संरचना र AI सर्चमा देखिने ५ प्राविधिक उपाय।"
 categories: ["AI Automation", "Business Strategy"]
-tags: ["GEO", "AI SEO", "SEO", "AEO", "Content Strategy"]
+tags: ["GEO", "AI SEO", "SEO Nepal", "AEO", "llms.txt", "Google AI Overviews", "Schema Markup", "Generative Engine Optimization"]
 author: "Sunil Karki"
 isPublished: true
 faq:
-  - question: "SEO, AEO, र GEO मा के फरक छ?"
-    answer: "SEO ले search results page मा rankings, clicks, र traffic को लागि optimize गर्छ। AEO (Answer Engine Optimization) ले direct answer वा snippet मा तान्ने काम गर्छ। GEO (Generative Engine Optimization) ले ChatGPT, Gemini, वा Perplexity जस्ता tools बाट AI-generated response भित्र retrieve र cite हुनको लागि optimize गर्छ — प्रयोगकर्ताले website मा click नगरे पनि।"
-  - question: "मलाई थाहा नभई AI crawler ले मेरो site किन block हुन सक्छ?"
-    answer: "Cloudflare ले आफ्नो default configuration बदलेर AI bots लाई automatically block गर्न थाल्यो, र धेरै site owners लाई यो थाहा भएन। यदि तपाईंको robots.txt ले GPTBot, ClaudeBot, PerplexityBot, वा ChatGPT-User लाई disallow गरेको छ भने, AI systems ले तपाईंको content कत्तिको राम्रो भए पनि पढ्न सक्दैनन्।"
-  - question: "AI systems को लागि content फरक तरिकाले लेख्नु पर्छ?"
-    answer: "मूलभूत रूपमा होइन — तर फरक structure चाहिन्छ। धेरैजसो AI answer engines ले retrieval-augmented generation प्रयोग गर्छन्, पूरा page पढ्नुको सट्टा छोटा, स्वतन्त्र passages तान्छन्। त्यसैले section को पहिलो दुई वाक्यले प्रश्नको सिधै जवाफ दिनुपर्छ।"
-  - question: "AI-generated जवाफहरूले कति पटक source बदल्छन्?"
-    answer: "धेरैजसो SEO metrics ले सुझाव गरेभन्दा बढी पटक। GEO tracking data ले देखाउँछ कि एउटा page को citation rates लगभग तीन महिना update नभएपछि तीव्र रूपमा घट्न थाल्छन्।"
+  - question: "SEO, AEO र GEO मा के फरक छ?"
+    answer: "SEO ले सर्च नतिजा पेजमा रैंकिङ र क्लिक बढाउन काम गर्छ। AEO (Answer Engine Optimization) ले सिधा उत्तर वा फिचर्ड स्निपेटमा आउन मद्दत गर्छ। GEO (Generative Engine Optimization) ले ChatGPT, Gemini, Perplexity र Google AI Overviews का जवाफभित्र तपाईंको ब्रान्ड उद्धृत र सिफारिस गराउन सामग्री र प्राविधिक संरचना तयार गर्छ।"
+  - question: "मलाई थाहा नभई AI crawler मेरो साइटमा किन block हुन सक्छ?"
+    answer: "Cloudflare जस्ता CDN प्लेटफर्महरूले AI Search, Agent र Training बटहरूका लागि अलग नीति दिन्छन्। कतिपय साइट मालिकले मोडेल ट्रेनिङ रोक्न सबै AI बट block गर्दा OAI-SearchBot, ChatGPT-User वा PerplexityBot जस्ता सर्च र रिफरल बटहरू पनि अनजानमै रोकिन्छन्।"
+  - question: "AI प्रणालीका लागि सामग्री फरक तरिकाले लेख्नुपर्छ?"
+    answer: "मूल लेखन शैली उस्तै हो, तर संरचना फरक चाहिन्छ। धेरैजसो AI इन्जिनले retrieval-augmented generation (RAG) प्रयोग गरी पूरा पेजको सट्टा छोटा स्वतन्त्र अनुच्छेद (passages) तान्छन्—त्यसैले हरेक शीर्षकमुनि पहिलो दुई वाक्यमै सिधा उत्तर, ठोस तथ्याङ्क र तुलनात्मक तालिका राख्नु प्रभावकारी हुन्छ।"
+  - question: "AI सर्चमा उद्धृत भइरहन पेज कति समयमा अपडेट गर्नुपर्छ?"
+    answer: "मुख्य सेवा र गाइड पेजहरू हरेक ९० दिन (त्रैमासिक) मा अद्यावधिक गर्ने बानी बसाल्नुहोस्। तथ्याङ्क, सफ्टवेयर संस्करण वा मूल्य दायरा पुरानो भएपछि AI प्रणालीले ताजा स्रोतलाई प्राथमिकता दिन थाल्छन्।"
 ---
 
-**Generative Engine Optimization (GEO) भनेको content लाई यसरी structure गर्ने अभ्यास हो कि ChatGPT, Gemini, Perplexity, र Google AI Overviews जस्ता AI systems ले यसलाई retrieve गरोस्, quote गरोस्, र तपाईंको brand लाई source को रूपमा नाम दिओस् — search results page मा मात्र rank गर्नुको सट्टा जहाँ अब कोही scroll गर्दैनन्।** आज आधाभन्दा बढी searches बिना कुनै website मा click नगरी सकिन्छन्; व्यक्तिले AI बाट सिधै जवाफ पाउँछ र अगाडि बढ्छ। यो पोस्टले यही परिवर्तनलाई समेट्छ, र यो SEO को rebrand होइन — यो यसको माथि बस्ने नयाँ तह हो, आफ्नै mechanics सहित।
+**Generative Engine Optimization (GEO) भनेको तपाईंको वेबसाइटको प्राविधिक पहुँच, अनुच्छेद संरचना र Schema डाटा यसरी तयार गर्ने अभ्यास हो कि ChatGPT, Gemini, Perplexity र Google AI Overviews जस्ता प्रणालीले तपाईंको सामग्री तानेर स्रोतको रूपमा तपाईंको ब्रान्डको नाम उद्धृत गरून्।** SparkToro को क्लिकस्ट्रिम अध्ययनअनुसार अमेरिकामा बिना-क्लिक (zero-click) सर्च २०२४ को ६०% बाट बढेर २०२६ को सुरुवातमा करिब **६८%** पुगेको छ, र Ahrefs का अनुसार Google AI Overview देखिने नतिजामा #१ अर्ग्यानिक लिंकको क्लिक-थ्रु दर (CTR) करिब **५८% कम** देखिएको छ। अब परम्परागत रैंकिङ मात्र पर्याप्त छैन—AI जवाफभित्र उल्लेख हुनु अनिवार्य भएको छ।
 
-## किन एउटा page Google मा #1 rank हुन्छ तर AI लाई अदृश्य हुन्छ
+---
 
-धेरैजसो AI answer engines retrieval-augmented generation मा चल्छन्: तिनीहरूले खोज्छन्, सबैभन्दा सान्दर्भिक *passages* को मुट्ठीभर तान्छन् — पूरा pages होइन — र ती एउटा model लाई जवाफमा synthesize गर्न दिन्छन्। यसले प्रतिस्पर्धाको एकाइ बदल्छ। अब तपाईंको page बनाम प्रतिस्पर्धीको page होइन। तपाईंको paragraph बनाम उनीहरूको हो।
+## Google मा #1 रैंक हुँदा पनि पेज किन AI लाई अदृश्य हुन्छ?
 
-यसैले कम domain authority भएको site ले दस गुणा बढी backlinks भएको ठूलो प्रतिस्पर्धीलाई पनि out-cite गर्न सक्छ। GEO ले raw authority भन्दा precision र structure लाई पुरस्कृत गर्छ — ठूला, अस्पष्ट भन्दा साना, विशिष्ट businesses को लागि वास्तविक फाइदा।
+**धेरैजसो AI उत्तर इन्जिनहरू retrieval-augmented generation (RAG) मा चल्छन्: तिनीहरूले पूरा पेज होइन, सबैभन्दा सान्दर्भिक छोटा *passages* मात्र तानेर उत्तर तयार पार्छन्।** यसले प्रतिस्पर्धाको एकाइ बदल्छ—अब पेज बनाम पेज होइन, अनुच्छेद बनाम अनुच्छेद प्रतिस्पर्धा हुन्छ।
 
-## कुनै पनि content छुनु अघि पहिलो कुरा जाँच्नुहोस्
+कम domain authority भएको सानो व्यवसायले पनि यदि उसका अनुच्छेदहरू स्पष्ट, स्वतन्त्र र ठोस तथ्याङ्कसहित लेखिएका छन् भने ठूला ब्रान्डभन्दा बढी उद्धरण (citation) पाउन सक्छ।
 
-के AI crawlers ले वास्तवमा तपाईंको site पढ्न सक्छन्?
+---
 
-Cloudflare ले आफ्नो default configuration बदलेर AI bots लाई automatically block गर्न थाल्यो, र धेरै site owners लाई यो भएको थाहै छैन। यदि तपाईंको `robots.txt` ले `GPTBot`, `ClaudeBot`, `PerplexityBot`, वा `ChatGPT-User` लाई disallow गरेको छ, वा तपाईंको CDN ले तिनीहरूलाई edge मा block गरेको छ भने, तपाईंले ढोका बन्द गर्नुभएको छ र कोही किन आउँदैन भनेर सोचिरहनुभएको छ। आफ्नो server logs तान्नुहोस् र ती user agents खोज्नुहोस्।
+## सामग्री छुनु अघि ३ प्राविधिक जाँच गर्नुहोस्
 
-दोस्रो मूक विफलता rendering हो। heavy client-side JavaScript र server-side rendering बिना बनेको site browser मा पूर्ण देखिन्छ तर scripts execute नगर्ने crawler लाई functionally खाली हुन्छ। proper SSR सहित Next.js मा बनेका sites मा यो समस्या default मा हुँदैन — stack choice performance मात्र होइन भन्ने अर्को कारण।
+### १. `robots.txt` र Cloudflare AI बट नीति जाँच्नुहोस्
 
-## कुन paragraph उद्धृत हुन्छ
+Cloudflare ले AI बटहरूलाई **Search**, **Agent** र **Training** वर्गमा छुट्ट्याउँछ। धेरै साइट मालिकले ट्रेनिङ स्क्र्यापर रोक्ने क्रममा सबै AI बट block गरिदिँदा `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `GoogleOther` वा `ClaudeBot` समेत रोकिन्छन्।
 
-**पहिलो दुई वाक्यमा प्रश्नको जवाफ दिनुहोस्, पाँचौं paragraph मा होइन।** AI systems ले कडा, स्वतन्त्र definitions मन पराउँछन् जुन वरिपरिको context बिना उठाउन सकिन्छ। यदि एउटा article ले जवाफसम्म पुग्न तीन paragraphs खर्च गर्छ भने, सिधै जवाफ दिने प्रतिस्पर्धीले citation जित्छ।
+* आफ्नो `/robots.txt` र CDN सुरक्षा नियम जाँच्नुहोस् ताकि सर्च/रिफरल बटहरूले `200 OK` प्रतिक्रिया पाऊन्।
+* सर्भर लगमा यी user-agent हरू `403` वा `429` त्रुटिमा फसेका छन् कि छैनन् हेर्नुहोस्।
 
-**Content लाई retrieval system ले पढ्ने तरिकामा structure गर्नुहोस्, brochure पढ्ने तरिकामा होइन।** वास्तविक प्रश्नहरू subheadings को रूपमा। तल सिधा जवाफ। त्यसपछि supporting detail। Comparison tables र FAQ blocks प्रयोगकर्ता-अनुकूल मात्र होइनन् — तिनीहरू पहिले नै AI जवाफको आकारसँग नजिक छन्।
+### २. Server-Side Rendering (SSR) सुनिश्चित गर्नुहोस्
 
-**प्रत्येक दावीमा numbers र sources जोड्नुहोस्।** "छिटो turnaround" भर्ती हो जुन model ले केहीमा summarize गर्छ। "धेरैजसो builds 10-14 दिनमा ship हुन्छन्" भनेको fact हो जुन quote गर्न सकिन्छ।
+धेरै AI क्रलरले भारी client-side JavaScript चलाउँदैनन्। ब्राउजरमा राम्रो देखिने पेज पनि SSR बिना क्रलरलाई खाली देखिन सक्छ। Next.js App Router मा SSR वा Static Generation प्रयोग गर्दा शीर्षक, तालिका र JSON-LD सिधै HTML मै उपलब्ध हुन्छन्।
 
-**Pages लाई schema ले mark up गर्नुहोस्** — Article, FAQPage, Organization, Product। यसले AI system लाई design वा layout बाट स्वतन्त्र रूपमा page ले के दावी गरिरहेको छ भनी बताउँछ। implement गर्न सस्तो छ र धेरैजसो साना sites ले अझै skip गर्छन्।
+### ३. सफा `/llms.txt` फाइल राख्नुहोस्
 
-**Off-site reputation on-site reputation जत्तिकै महत्त्वपूर्ण छ।** AI models ले brand को impression सम्पूर्ण web — directories, review platforms, LinkedIn, guest content, client testimonials — बाट बनाउँछन्, र unlinked mentions ले backlink बिना पनि weight बोक्छन्। यदि brand आफ्नै domain मा मात्र अवस्थित छ भने, AI ले वास्तवमा हेरिरहेको ठाउँमा यो अदृश्य छ।
+साइटको रुटमा `/llms.txt` राख्दा AI एजेन्ट र क्रलरहरूले तपाईंको मुख्य पेज, सेवा र लेखहरूको सही नक्सा पाउँछन्—तर यसमा भएका सबै लिंक वास्तविक र चालु (non-404) हुनुपर्छ।
 
-**पुरानो pages छिट्टै rotation बाट बाहिर जान्छन्।** GEO tracking data ले देखाउँछ कि page को citation rates लगभग तीन महिना update नभएपछि तीव्र रूपमा घट्न थाल्छन्। यसलाई calendar चाहिन्छ, "कहिले" होइन।
+---
 
-## यसले किन साना, तीक्ष्ण players लाई फाइदा गर्छ — ठूला brands लाई मात्र होइन
+## कुन अनुच्छेद AI ले उद्धृत गर्छ?
 
-यो कथाको एउटा version छ जहाँ GEO अर्को arms race बन्छ जुन सबैभन्दा ठूला brands ले default मा जित्छन्। तर अहिले त्यही भइरहेको छैन। citation ले sheer authority भन्दा precision र sourcing लाई पुरस्कृत गर्ने हुनाले, वास्तविक प्रश्नहरूको वास्तविक विस्तृत जवाफ दिने सानो business — वास्तविक मूल्य सीमाहरू, वास्तविक समयरेखाहरू, वास्तविक प्राविधिक trade-offs — ले अझै केही वर्ष पहिलेको generic, keyword-stuffed content चलाउने ठूलो प्रतिस्पर्धीलाई out-cite गर्न सक्छ।
+| पक्ष | कमजोर शैली (छुट्ने सम्भावना बढी) | बलियो उद्धृत हुने शैली |
+| :--- | :--- | :--- |
+| **सेक्सनको सुरुवात** | मुख्य कुरा भन्न ३ अनुच्छेद भूमिका बाँध्ने | H2 शीर्षक लगत्तै १–२ वाक्यमा सिधा उत्तर |
+| **दाबी र प्रमाण** | *"छिटो सेवा र राम्रो प्रतिफल"* | *"प्रायः १०–१४ दिनमा निर्माण र हप्ताको १०–१५ घण्टा बचत"* |
+| **शीर्षक (Headings)** | अस्पष्ट नारा | वास्तविक प्रश्नहरू (*"व्यवसायमा AI लागू गर्न कति खर्च लाग्छ?"*) |
+| **Structured Data** | केवल HTML डिजाइन | `BlogPosting`, `FAQPage` र `Organization` JSON-LD |
+| **अद्यावधिकता** | १ वर्षभन्दा पुरानो डाटा | त्रैमासिक अपडेट र सही `dateModified` |
 
-## यो हप्ता कहाँबाट सुरु गर्ने
+### मुख्य लेखन नियमहरू
 
-1. AI crawlers ले site मा पुग्न सक्छन् कि सक्दैनन् जाँच्नुहोस् — robots.txt र server logs, पाँच मिनेट, अनिवार्य।
-2. तीनवटा highest-intent pages छान्नुहोस् र पहिलो दुई वाक्यहरू query को सिधै जवाफ दिन rewrite गर्नुहोस्।
-3. कम्तिमा ती तीन pages मा FAQ schema थप्नुहोस्।
-4. Brand कहाँ — र कहाँ छैन — off-site मा उल्लेख भएको छ audit गर्नुहोस्, र gaps भर्नुहोस्।
-5. Quarterly content-refresh मिति calendar मा राख्नुहोस् र पालना गर्नुहोस्।
+1. **पहिलो दुई वाक्यमै उत्तर दिनुहोस्:** प्रश्न सोध्ने पाठक र RAG प्रणाली दुवैका लागि मुख्य सार सुरुमै राख्नुहोस्, विस्तृत व्याख्या तल दिनुहोस्।
+2. **प्रत्येक तथ्याङ्कमा स्रोत र संख्या जोड्नुहोस्:** *"धेरै व्यवसाय"* लेख्नुको सट्टा स्रोतको नाम र प्रतिशत खुलाउनुहोस्; अर्थहीन खाली वाक्यांश नलेख्नुहोस्।
+3. **दृश्य सामग्री र Schema मेल खाओस्:** `FAQPage` र `BlogPosting` JSON-LD मा भएका प्रश्नोत्तर र मिति पेजमा देखिने सामग्रीसँग ठ्याक्कै मिल्नुपर्छ।
+4. **वेबसाइटबाहिर पनि पहिचान बनाउनुहोस्:** GitHub, LinkedIn, निर्देशिका र केस स्टडीमा ब्रान्डको उल्लेख हुँदा AI मोडेलको विश्वास बढ्छ।
 
-## FAQ
+---
 
-**SEO, AEO, र GEO मा के फरक छ?**
-SEO ले search results page मा rankings, clicks, र traffic को लागि optimize गर्छ। AEO (Answer Engine Optimization) ले direct answer वा snippet मा तान्ने काम गर्छ। GEO (Generative Engine Optimization) ले ChatGPT, Gemini, वा Perplexity जस्ता tools बाट AI-generated response भित्र retrieve र cite हुनको लागि optimize गर्छ — प्रयोगकर्ताले website मा click नगरे पनि।
+## यसले साना र विशिष्ट व्यवसायलाई किन फाइदा गर्छ?
 
-**मलाई थाहा नभई AI crawler ले मेरो site किन block हुन सक्छ?**
-Cloudflare ले आफ्नो default configuration बदलेर AI bots लाई automatically block गर्न थाल्यो, र धेरै site owners लाई यो थाहा भएन। यदि तपाईंको robots.txt ले GPTBot, ClaudeBot, PerplexityBot, वा ChatGPT-User लाई disallow गरेको छ, वा तपाईंको CDN ले तिनीहरूलाई edge मा block गरेको छ भने, AI systems ले तपाईंको content कत्तिको राम्रो भए पनि पढ्न सक्दैनन्।
+परम्परागत SEO मा ठूला ब्रान्डलाई पछि पार्न वर्षौं लाग्थ्यो। GEO मा सटीकता, स्पष्ट संरचना र ताजा जानकारीलाई प्राथमिकता दिइने हुनाले, वास्तविक मूल्य दायरा, व्यावहारिक अनुभव र प्राविधिक विवरण दिने सानो व्यवसायले पनि AI उत्तरमा स्थान बनाउन सक्छ।
 
-**AI systems को लागि content फरक तरिकाले लेख्नु पर्छ?**
-मूलभूत रूपमा होइन — तर फरक structure चाहिन्छ। धेरैजसो AI answer engines ले retrieval-augmented generation प्रयोग गर्छन्, पूरा page पढ्नुको सट्टा छोटा, स्वतन्त्र passages तान्छन्। त्यसैले section को पहिलो दुई वाक्यले प्रश्नको सिधै जवाफ दिनुपर्छ, दावीहरूमा specific numbers वा sources हुनुपर्छ, र headings वास्तविक प्रश्नहरूको रूपमा हुनुपर्छ।
+---
 
-**AI-generated जवाफहरूले कति पटक source बदल्छन्?**
-धेरैजसो SEO metrics ले सुझाव गरेभन्दा बढी पटक। GEO tracking data ले देखाउँछ कि एउटा page को citation rates लगभग तीन महिना update नभएपछि तीव्र रूपमा घट्न थाल्छन्। पुरानो statistics वा outdated examples भएका pages Google ranking नसरे पनि चुपचाप deprioritize हुन्छन्।
+## यो हप्ता गर्नुपर्ने ५ काम
+
+1. **AI क्रलर पहुँच जाँच्नुहोस्:** `robots.txt`, Cloudflare AI नीति र सर्भर लगमा `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot` र `ClaudeBot` को स्थिति हेर्नुहोस्।
+2. **मुख्य ३ पेजको सुरुवात सुधार्नुहोस्:** शीर्षकलाई प्रश्नको रूप दिनुहोस् र मुनि दुई वाक्यमा स्पष्ट उत्तर राख्नुहोस्।
+3. **JSON-LD Schema प्रमाणित गर्नुहोस्:** `BlogPosting` र `FAQPage` स्किमा, `dateModified` तथा `hreflang` लिंकहरू सही छन् कि छैनन् जाँच्नुहोस्।
+4. **`/llms.txt` र आन्तरिक लिंक मिलाउनुहोस्:** सम्बन्धित लेखहरू—जस्तै [व्यवसायीहरूका लागि AI गाइड](/ne/blog/ai-for-business-owners-2026)—बीच आन्तरिक लिंक जोड्नुहोस्।
+5. **हरेक ९० दिनमा रिफ्रेस तालिका राख्नुहोस्:** पुराना उदाहरण र तथ्याङ्क त्रैमासिक रूपमा अद्यावधिक गर्नुहोस्।
+
+*[तपाईंको वेबसाइटको प्राविधिक SEO, Next.js SSR वा AI सर्च दृश्यता जाँच गर्न चाहनुहुन्छ भने सम्पर्क सेक्सनमार्फत म्यासेज पठाउनुहोस्।](/#contact)*

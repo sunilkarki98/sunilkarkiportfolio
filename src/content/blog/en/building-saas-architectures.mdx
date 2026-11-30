@@ -1,58 +1,127 @@
 ---
-title: "Building Scalable SaaS Architectures in 2026"
+title: "Building Production B2B SaaS Architectures with Next.js 16 in 2026"
 date: "2026-08-02T12:00:00Z"
-summary: "A deep dive into system design for modern B2B SaaS platforms using Next.js, Server Actions, and distributed databases."
+updated: "2026-11-30"
+summary: "A practical system design blueprint for modern B2B SaaS platforms in 2026: Next.js 16 App Router, Server Actions, multi-tenant Postgres with Row-Level Security (RLS), idempotent Stripe webhooks, and background queues."
 author: "Sunil Karki"
-categories: ["SaaS Engineering"]
-tags: ["Next.js", "Architecture", "System Design"]
+categories: ["SaaS Engineering", "Architecture"]
+tags: ["Next.js 16", "SaaS Architecture", "System Design", "Multi-Tenant Postgres", "Row-Level Security", "Server Actions", "B2B SaaS", "Stripe Webhooks"]
 isPublished: true
+faq:
+  - question: "What is the best database isolation model for an early-stage B2B SaaS?"
+    answer: "A shared Postgres database with tenant_id columns enforced by Row-Level Security (RLS) is the sweet spot for most B2B SaaS apps. It gives strong tenant isolation at the database layer without the migration overhead of managing thousands of separate schemas or databases."
+  - question: "Should a B2B SaaS API run on Edge runtime or Node.js runtime in Next.js 16?"
+    answer: "Default to the Node.js runtime co-located in the same region as your primary Postgres database. Running compute on global edge nodes while querying a single-region SQL database adds cross-continent network round-trips that actually hurt latency."
+  - question: "How should long-running AI or export jobs be handled in a Next.js SaaS?"
+    answer: "Never run multi-second LLM pipelines, PDF exports, or bulk email jobs inside a synchronous Server Action or Route Handler. Enqueue jobs to a durable worker (such as BullMQ, Inngest, Trigger.dev, or n8n webhooks) and return a job ID immediately."
+  - question: "How do you prevent duplicate billing or missed plan upgrades with Stripe?"
+    answer: "Treat Stripe webhooks as the single source of truth for subscription state, verify every webhook signature, and store processed Stripe event IDs in a unique database column so retries remain idempotent."
 ---
 
-# Introduction to Modern SaaS
+**A resilient B2B SaaS or transactional web architecture in 2026 keeps the stack intentionally boring: Next.js 16 App Router on Node.js co-located with a Postgres database, multi-tenant isolation enforced via Row-Level Security (RLS), typed Server Actions for mutations, and an async queue for slow AI or webhook work.** Whether building a multi-tenant SaaS dashboard or a production transactional storefront like the Next.js online ordering platform I built for [goldenmoment.au](https://goldenmoment.au/), most real-world failures don't come from lack of global edge scaling—they come from leaky queries, brittle order/billing state, and synchronous timeouts.
 
-Building a Software as a Service (SaaS) platform in 2026 is vastly different from just a few years ago. With the stabilization of React Server Components and the widespread adoption of edge computing, the architectural decisions we make today can drastically reduce overhead tomorrow.
+Here is the production system design blueprint I use when architecting full-stack B2B platforms.
 
-## The Edge-First Approach
+---
 
-When designing the core API layer, pushing compute to the edge ensures that users globally experience sub-50ms latency.
+## 1. Compute Placement: Co-Locate Compute with Data (Don't Blindly "Edge Everything")
 
-### Key Considerations
+Early serverless advice pushed teams to put every API route on global edge runtimes. In practice, if your primary Postgres database lives in `us-east-1` or `eu-central-1` and a user hits an edge worker in Singapore, every sequential SQL query pays a cross-ocean round trip.
 
-1. **Database Locality**: You can't just deploy edge functions and connect them to a single-region database. The latency of cross-country handshakes will ruin the edge advantage.
-2. **Connection Pooling**: Traditional SQL databases require connection pools. Use edge-compatible drivers or REST-based proxies.
+| Workload Type | Recommended Runtime | Why |
+| :--- | :--- | :--- |
+| **Authenticated dashboard queries & mutations** | **Node.js runtime** (same region as Postgres) | Sub-2ms DB round trips, full Node ecosystem, connection pooling support |
+| **Static marketing pages & docs** | **CDN / Static + ISR** | Instant global TTFB with zero DB dependency |
+| **Geo-routing, auth token checks, lightweight redirects** | **Edge / Proxy middleware** | Runs fast at the edge without touching primary SQL state |
 
-```javascript
-// Example of an Edge-ready API route in Next.js
-export const runtime = 'edge';
+Keep your application server next to your database, and push **only** public static assets and lightweight header checks to the edge.
 
-export async function GET(request) {
-  const data = await fetchFromDistributedDB();
-  return Response.json(data);
+---
+
+## 2. Multi-Tenant Postgres with Row-Level Security (RLS)
+
+The biggest security risk in B2B SaaS isn't an exotic zero-day—it's forgetting `WHERE organization_id = $1` on a single query or Server Action.
+
+Instead of relying solely on developer discipline in application code, enforce isolation inside Postgres itself:
+
+1. Include `org_id` on every tenant-owned table (`projects`, `documents`, `api_keys`).
+2. Index `(org_id, created_at DESC)` so tenant-scoped list queries stay fast.
+3. Enable **Row-Level Security (RLS)** so queries execute within the authenticated tenant context—blocking cross-tenant leaks even if an application query misses a filter.
+
+---
+
+## 3. Typed Server Actions & Strict Input Validation
+
+Next.js 16 Server Actions let React components call server mutations directly without maintaining a separate REST boilerplate—but **every Server Action is a public HTTP endpoint** and must validate auth, tenant membership, and payload shape.
+
+```ts
+"use server";
+
+import { z } from "zod";
+import { revalidatePath } from "next/cache";
+import { requireOrgSession } from "@/lib/auth";
+import { db } from "@/lib/db";
+
+const CreateProjectSchema = z.object({
+  name: z.string().trim().min(2).max(80),
+});
+
+export async function createProject(formData: FormData) {
+  const session = await requireOrgSession();
+  const parsed = CreateProjectSchema.safeParse({
+    name: formData.get("name"),
+  });
+
+  if (!parsed.success) {
+    return { error: "Project name must be between 2 and 80 characters." };
+  }
+
+  await db.project.create({
+    data: {
+      name: parsed.data.name,
+      orgId: session.orgId,
+      createdBy: session.userId,
+    },
+  });
+
+  revalidatePath("/dashboard/projects");
+  return { ok: true };
 }
 ```
 
-## Integrating MDX for Content
+Two rules to enforce across all actions:
+* **Validate with Zod** before touching the database.
+* **Derive `orgId` and `userId` strictly from the verified session**, never from hidden form fields or request JSON.
 
-As developers, we want to write in Markdown but have the power of React. MDX bridges this gap beautifully.
+---
 
-Here is a quick example of a table rendered natively through our custom `MDXComponents`:
+## 4. Idempotent Billing & Entitlements
 
-| Feature | Next.js Pages | Next.js App Router |
-| :--- | :--- | :--- |
-| Routing | File-system | Directory-based |
-| Data Fetching | `getServerSideProps` | Native `fetch` + async/await |
-| Layouts | Cumbersome | Built-in nested layouts |
+Never grant or revoke paid features purely on a frontend `/success` redirect—users close tabs, networks drop, and callbacks fail.
 
-## Monetization and Growth
+* **Verify webhook signatures** on your `/api/webhooks/stripe` route using the raw request body.
+* **Store `stripe_event_id` with a `UNIQUE` constraint** so duplicate webhook deliveries safely no-op instead of double-crediting usage quotas.
+* **Drive UI & API gates from a normalized `subscriptions` table** (`plan`, `status`, `current_period_end`, `seat_limit`) rather than querying Stripe live on every page load.
 
-To build a sustainable business, you need monetization built into the architecture from day one. Below is an example of injecting an affiliate link seamlessly into the content.
+---
 
+## 5. Offload AI & Slow Work to Background Queues
 
+Modern SaaS apps increasingly embed AI workflows—RAG indexing, document parsing, report generation, or multi-step [n8n AI agents](/blog/from-chatbots-to-autonomous-ai-agents). Running a 25-second LLM chain inside a Next.js request blocks serverless concurrency and risks timeout errors.
 
-## Conclusion
+Instead:
+1. Validate the request and write a `pending` job row to Postgres.
+2. Push the payload to a durable background queue (or trigger an async workflow worker).
+3. Return `{ jobId }` immediately and stream or poll status cleanly in the UI.
 
-Scaling a SaaS isn't just about handling traffic; it's about scaling the **developer experience** so your team can iterate quickly. 
+---
 
-> "Premature optimization is the root of all evil, but poor architectural foundations are the death of startups."
+## Architecture Checklist Before Launch
 
-Keep your tech stack simple, utilize the edge where it makes sense, and always build with the user's latency in mind.
+1. **Tenant isolation:** Every multi-tenant table carries `org_id`, composite indexes, and RLS or tested scoped query wrappers.
+2. **Auth & rate limiting:** Login, password reset, and AI endpoints are rate-limited by IP and tenant ID so one noisy user cannot drain LLM credits.
+3. **Observability:** Structured JSON logs include `requestId`, `orgId`, and latency; errors trigger alerts before customers complain.
+4. **Search & AI discoverability:** Public marketing and docs pages render server-side with clean schema and [GEO-ready content structure](/blog/ai-seo-geo-guide-2026).
+5. **MCP server readiness:** Enterprise buyers increasingly expect your SaaS to expose an [MCP server](/blog/model-context-protocol-mcp-guide-2026) so their AI agents can connect out of the box.
+
+*[Building a new B2B SaaS platform or scaling an existing Next.js codebase? Let's discuss your architecture.](/#contact)*

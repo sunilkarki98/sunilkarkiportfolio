@@ -11,8 +11,38 @@ import tripguide from "@/assets/tripguide.webp";
 import jobit from "@/assets/jobit.webp";
 import moviepic1 from "@/assets/site/movisite1.webp";
 import moviepic2 from "@/assets/site/moviesite2.webp";
+import eevsgroupImg from "@/assets/site/eevsgroup.webp";
+import goldenmomentImg from "@/assets/site/goldenmoment.webp";
 
 export const projects: Project[] = [
+  {
+    name: "EEVS GROUP",
+    description: "Built an AI assistant for Everest Education & Visa Services that answers visitor visa and study queries, captures qualified leads into a tracking sheet, and writes a conversation summary so staff instantly see what each prospect needs.",
+    tags: ["AI Chatbot", "Lead Capture", "Conversation Summary"],
+    stack: [
+      { name: "OpenAI", icon: VscOpenai },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "Node JS", icon: SiNodedotjs },
+      { name: "React", icon: SiReact },
+    ],
+    images: [eevsgroupImg],
+    github_link: "https://github.com/sunilkarki98",
+    live_link: "https://www.eevsgroup.com/",
+  },
+  {
+    name: "GOLDEN MOMENT",
+    description: "Next.js web application and online ordering system for Golden Moment Café & Restaurant in Canberra, enabling fast menu browsing and direct digital food orders.",
+    tags: ["Next.js", "Online Ordering", "Hospitality"],
+    stack: [
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "React", icon: SiReact },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "Vercel", icon: SiVercel },
+    ],
+    images: [goldenmomentImg],
+    github_link: "https://github.com/sunilkarki98",
+    live_link: "https://goldenmoment.au/",
+  },
   {
     name: "RESTROOPS",
     description: "A complete restaurant management system with QR menu, waiter approval, kitchen workflow, and owner dashboard.",

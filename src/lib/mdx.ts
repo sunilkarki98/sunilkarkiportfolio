@@ -8,6 +8,7 @@ import { cache } from 'react';
 export interface PostFrontmatter {
   title: string;
   date: string;
+  updated?: string;
   summary: string;
   author?: string;
   categories?: string[];
@@ -39,6 +40,11 @@ export const getBlogSlugs = (type: string = 'blog', lang: string = 'en'): string
   return files
     .filter(file => file.endsWith('.mdx'))
     .map(file => file.replace(/\.mdx$/, ''));
+};
+
+export const hasPostTranslation = (slug: string, type: string = 'blog', lang: string = 'ne'): boolean => {
+  const fullPath = path.join(getContentPath(type, lang), `${slug}.mdx`);
+  return fs.existsSync(fullPath);
 };
 
 // Get a single post by its slug

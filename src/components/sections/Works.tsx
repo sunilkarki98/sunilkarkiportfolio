@@ -39,7 +39,7 @@ const Works = () => {
           <h2 className="font-heading font-bold text-text-primary text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight">
             My work.
           </h2>
-          <p className="text-text-secondary text-sm sm:text-base font-light mt-2">
+          <p className="text-text-secondary text-sm sm:text-base font-normal mt-2">
             Real products. Real systems. Built with modern technologies to solve actual problems.
           </p>
         </div>
@@ -94,7 +94,7 @@ const Works = () => {
             <h3 className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-text-primary uppercase tracking-tight mb-4">
               {activeProject.name}
             </h3>
-            <p className="text-text-secondary text-base sm:text-base leading-relaxed font-light max-w-xl mb-6">
+            <p className="text-text-secondary text-base sm:text-base leading-relaxed font-normal max-w-xl mb-6">
               {activeProject.description}
             </p>
             
@@ -114,6 +114,7 @@ const Works = () => {
           {/* Featured Image */}
           <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] bg-surface border border-border overflow-hidden">
             <Image
+              key={activeProject.name}
               src={activeProject.images[0]}
               alt={activeProject.name}
               fill

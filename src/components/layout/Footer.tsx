@@ -11,7 +11,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="col-span-1 md:col-span-2">
             <p className="font-heading font-bold text-text-primary text-xl uppercase tracking-tight mb-4">Sunil Karki</p>
-            <p className="text-text-secondary text-sm font-light max-w-xs mb-6 leading-relaxed">
+            <p className="text-text-secondary text-sm font-normal max-w-xs mb-6 leading-relaxed">
               Software engineer & AI automation specialist building solutions that drive ROI.
             </p>
             <div className="flex gap-4 mb-6">

@@ -6,7 +6,22 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Insights | Sunil Karki",
   description:
-    "Thoughts on software engineering, AI automation, and building products that matter.",
+    "Practical engineering guides on n8n AI agents, B2B SaaS architecture in Next.js 16, AI automation ROI, and Generative Engine Optimization (GEO).",
+  keywords: [
+    "AI automation blog",
+    "n8n AI agents",
+    "Next.js SaaS architecture",
+    "Generative Engine Optimization",
+    "AI SEO",
+    "Sunil Karki",
+  ],
+  alternates: {
+    canonical: "/blog",
+    languages: {
+      "en-US": "/blog",
+      "ne-NP": "/ne/blog",
+    },
+  },
 };
 
 export default async function BlogPage() {

@@ -63,9 +63,9 @@ const Contact: React.FC = () => {
             <h3 className="font-heading font-bold text-text-primary text-2xl sm:text-3xl uppercase tracking-tight mb-3">
               Ready to start a project?
             </h3>
-            <p className="text-text-secondary text-sm sm:text-base font-light leading-relaxed">
-              I'm currently available for freelance work and new opportunities.
-              Let's build something amazing together.
+            <p className="text-text-secondary text-sm sm:text-base font-normal leading-relaxed">
+              I&apos;m currently available for freelance work and new opportunities.
+              Let&apos;s build something amazing together.
             </p>
           </div>
 
@@ -128,12 +128,12 @@ const Contact: React.FC = () => {
                     {"{"} GET IN TOUCH {"}"}
                   </span>
                   <h2 className="font-heading font-bold text-text-primary text-3xl sm:text-4xl uppercase tracking-tight mb-6">
-                    Let's Talk.
+                    Let&apos;s Talk.
                   </h2>
 
-                  <p className="text-text-secondary leading-relaxed mb-8 text-sm font-light">
+                  <p className="text-text-secondary leading-relaxed mb-8 text-sm font-normal">
                     Whether you have a question, a project in mind, or just want to say hi,
-                    I'll try my best to get back to you within 24 hours.
+                    I&apos;ll try my best to get back to you within 24 hours.
                   </p>
 
                   <div className="mb-12">

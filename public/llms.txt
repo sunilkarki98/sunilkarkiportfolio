@@ -7,30 +7,39 @@
 Sunil Karki is a Computer Science Engineer specializing in:
 - Custom AI agent development (Agentic AI)
 - AI-powered workflow automation using n8n and custom pipelines
-- Full-stack web application development with Next.js, React, Node.js
-- AI chatbot development and RAG (Retrieval-Augmented Generation) pipelines
-- SaaS architecture design and implementation
+- Full-stack web application development with Next.js, React, Node.js, and Postgres
+- AI chatbot development and private RAG (Retrieval-Augmented Generation) pipelines
+- Multi-tenant B2B SaaS architecture design and implementation
 
 ## Services
 
-- **AI Automation & Agents**: Custom AI agents, n8n workflow automation, business process automation
-- **Full-Stack Web Development**: Next.js, React, Node.js, TypeScript web applications
-- **AI Chatbot Development**: Custom chatbots, RAG pipelines, ChatGPT integrations
-- **Technical Consulting**: Architecture reviews, AI strategy, and implementation planning
+- **AI Automation & Agents**: Custom AI agents, n8n workflow automation, human-in-the-loop business process automation
+- **Full-Stack Web Development**: Next.js 16, React, Node.js, TypeScript web applications
+- **AI Chatbot & RAG Development**: Private document search, support automation, ChatGPT/LLM API integrations
+- **Technical Consulting**: SaaS architecture reviews, AI ROI audits, and Generative Engine Optimization (GEO)
 
 ## Key Pages
 
-- Homepage: https://www.sunilkarki98.com.np/
-- Services & Pricing: https://www.sunilkarki98.com.np/services
-- Blog & Writing: https://www.sunilkarki98.com.np/writing
-- Tech Stack & Tools: https://www.sunilkarki98.com.np/uses
+- Homepage & Portfolio: https://www.sunilkarki98.com.np/
+- Contact & Project Inquiry: https://www.sunilkarki98.com.np/#contact
+- English Blog & Technical Guides: https://www.sunilkarki98.com.np/blog
+- Nepali Blog (नेपाली लेखहरू): https://www.sunilkarki98.com.np/ne/blog
+
+## Featured Technical Articles
+
+- AI for Business Owners in 2026 (ROI & Workflows): https://www.sunilkarki98.com.np/blog/ai-for-business-owners-2026
+- AI SEO & GEO in 2026: https://www.sunilkarki98.com.np/blog/ai-seo-geo-guide-2026
+- How to Build AI Agents with n8n (2026 Guide): https://www.sunilkarki98.com.np/blog/from-chatbots-to-autonomous-ai-agents
+- Building Production B2B SaaS Architectures with Next.js 16: https://www.sunilkarki98.com.np/blog/building-saas-architectures
+- Model Context Protocol (MCP) in 2026 — Architecture, Security & Use Cases: https://www.sunilkarki98.com.np/blog/model-context-protocol-mcp-guide-2026
+
+## Recent Client Projects
+
+- **EEVS Group** (https://www.eevsgroup.com/): Implemented an AI assistant that answers visitor queries, records lead details in a tracking sheet, and logs an AI-generated conversation summary so staff get clear context on visitor intent.
+- **Golden Moment** (https://goldenmoment.au/): Built a Next.js web platform and online ordering system for a Canberra café and restaurant.
 
 ## Contact
 
 - GitHub: https://github.com/sunilkarki98
 - LinkedIn: https://linkedin.com/in/suneelkarkee
 - Website: https://www.sunilkarki98.com.np/
-
-## Blog Topics
-
-Content covers AI automation for businesses, Agentic AI trends, SaaS architecture, AI SEO & GEO (Generative Engine Optimization), and practical AI implementation guides for business owners.
