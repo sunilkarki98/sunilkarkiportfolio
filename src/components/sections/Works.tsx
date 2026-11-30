@@ -36,7 +36,7 @@ const Works = () => {
           <span className="text-text-primary/80 text-sm tracking-[0.2em] uppercase font-mono mb-2">
             {`< SELECTED WORK />`}
           </span>
-          <h2 className="font-heading font-bold text-text-primary text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight">
+          <h2 className="font-heading font-bold text-text-primary text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight">
             My work.
           </h2>
           <p className="text-text-secondary text-sm sm:text-base font-normal mt-2">
@@ -91,7 +91,7 @@ const Works = () => {
         <div className="w-full lg:w-[56%] flex flex-col" ref={contentRef}>
           {/* Project Details */}
           <div className="mb-8">
-            <h3 className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-text-primary uppercase tracking-tight mb-4">
+            <h3 className="font-heading font-bold text-xl sm:text-2xl lg:text-3xl text-text-primary uppercase tracking-tight mb-4">
               {activeProject.name}
             </h3>
             <p className="text-text-secondary text-base sm:text-base leading-relaxed font-normal max-w-xl mb-6">

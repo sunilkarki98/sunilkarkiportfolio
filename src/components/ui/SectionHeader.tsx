@@ -19,7 +19,7 @@ const SectionHeader = ({ subtitle, title, center = true, className = "" }: Secti
     </div>
     <div className="w-full h-px bg-border mb-3" />
     <h2
-      className={`font-heading font-semibold text-text-primary text-4xl sm:text-5xl md:text-6xl tracking-tight leading-none ${center ? "text-center" : ""}`}
+      className={`font-heading font-semibold text-text-primary text-2xl sm:text-3xl md:text-4xl tracking-tight leading-none ${center ? "text-center" : ""}`}
       data-header="title"
     >
       {title}

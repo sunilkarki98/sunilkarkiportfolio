@@ -370,7 +370,7 @@ const About = () => {
           <div data-about-line className="w-full h-px bg-border mb-3 origin-left" style={{ transform: "scaleX(0)" }} />
           <h2
             data-about-title
-            className="font-heading font-semibold text-text-primary text-4xl sm:text-5xl md:text-6xl tracking-tight leading-none"
+            className="font-heading font-semibold text-text-primary text-2xl sm:text-3xl md:text-4xl tracking-tight leading-none"
             style={{ opacity: 0, transform: "translateY(12px)" }}
           >
             Overview.
