@@ -32,3 +32,6 @@ dist-ssr
 .env.production.local
 # vscode
 .vscode
+
+# Local reference skills (never push to repo)
+skills-main/

@@ -4,14 +4,38 @@ import { FiArrowRight, FiClock, FiArrowLeft } from "react-icons/fi";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "लेखहरू (नेपाली) | Sunil Karki",
+  title: "लेख र गाइडहरू (नेपाली)",
   description:
-    "AI अटोमेसन, Agentic AI, AI SEO र आधुनिक सफ्टवेयर इन्जिनियरिङ सम्बन्धी नेपाली लेखहरू।",
+    "Model Context Protocol (MCP), AI अटोमेसन, Agentic AI, AI SEO/GEO र आधुनिक सफ्टवेयर इन्जिनियरिङ सम्बन्धी व्यावहारिक नेपाली लेख तथा गाइडहरू।",
+  openGraph: {
+    title: "लेख र गाइडहरू (नेपाली) | Sunil Karki",
+    description:
+      "Model Context Protocol (MCP), AI अटोमेसन, Agentic AI, AI SEO/GEO र आधुनिक सफ्टवेयर इन्जिनियरिङ सम्बन्धी व्यावहारिक नेपाली लेख तथा गाइडहरू।",
+    type: "website",
+    locale: "ne_NP",
+    url: "/ne/blog",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1024,
+        height: 536,
+        alt: "Sunil Karki - नेपाली लेख र गाइडहरू",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "लेख र गाइडहरू (नेपाली) | Sunil Karki",
+    description:
+      "Model Context Protocol (MCP), AI अटोमेसन, Agentic AI, AI SEO/GEO र आधुनिक सफ्टवेयर इन्जिनियरिङ सम्बन्धी व्यावहारिक नेपाली लेख तथा गाइडहरू।",
+    images: ["/og-image.jpg"],
+  },
   alternates: {
     canonical: "/ne/blog",
     languages: {
       "en-US": "/blog",
       "ne-NP": "/ne/blog",
+      "x-default": "/blog",
     },
   },
 };
@@ -20,7 +44,7 @@ export default async function NepaliBlogPage() {
   const posts = await getAllPosts("blog", "ne");
 
   return (
-    <main className="min-h-screen bg-bg">
+    <main lang="ne" className="min-h-screen bg-bg">
       <div className="max-w-[1400px] mx-auto section-padding-x pt-32 sm:pt-40 pb-16">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-16">
           <Link

@@ -22,7 +22,7 @@ const Insights = async () => {
 
       {/* Articles Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border border border-border">
-        {latestPosts.map((post, index) => (
+        {latestPosts.map((post) => (
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
@@ -30,9 +30,13 @@ const Insights = async () => {
           >
             {/* Top: Meta */}
             <div>
-              <div className="flex items-center justify-between mb-6">
-                <span className="font-mono text-xs tracking-widest text-text-secondary uppercase">
-                  {String(index + 1).padStart(2, "0")}
+              <div className="flex items-center justify-between mb-5">
+                <span className="font-mono text-xs text-text-secondary">
+                  {new Date(post.frontmatter.date).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  })}
                 </span>
                 {post.frontmatter.readingTime && (
                   <span className="flex items-center gap-1.5 font-mono text-xs text-text-secondary">
@@ -57,24 +61,20 @@ const Insights = async () => {
               )}
 
               {/* Title */}
-              <h3 className="font-heading font-bold text-text-primary text-lg sm:text-xl uppercase tracking-tight mb-3 group-hover:text-text-primary/80 transition-colors leading-tight">
+              <h3 className="font-heading font-semibold text-text-primary text-lg sm:text-xl tracking-tight mb-3 group-hover:text-text-primary/80 transition-colors leading-snug">
                 {post.frontmatter.title}
               </h3>
 
               {/* Summary */}
-              <p className="text-text-primary/80 text-base font-normal leading-relaxed line-clamp-3">
+              <p className="text-text-primary/80 text-sm sm:text-base font-normal leading-relaxed line-clamp-3">
                 {post.frontmatter.summary}
               </p>
             </div>
 
-            {/* Bottom: Date + Arrow */}
+            {/* Bottom: Read Link */}
             <div className="flex items-center justify-between mt-6 pt-4 border-t border-border">
-              <span className="font-mono text-xs text-text-secondary">
-                {new Date(post.frontmatter.date).toLocaleDateString("en-US", {
-                  year: "numeric",
-                  month: "short",
-                  day: "numeric",
-                })}
+              <span className="font-mono text-xs tracking-wider uppercase text-text-secondary group-hover:text-text-primary transition-colors">
+                Read article
               </span>
               <FiArrowRight className="w-4 h-4 text-text-secondary group-hover:text-text-primary group-hover:translate-x-1 transition-all duration-300" />
             </div>

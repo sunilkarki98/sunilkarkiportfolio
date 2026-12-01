@@ -58,6 +58,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             languages: {
               "en-US": `/blog/${slug}`,
               "ne-NP": `/ne/blog/${slug}`,
+              "x-default": `/blog/${slug}`,
             },
           }
         : {}),

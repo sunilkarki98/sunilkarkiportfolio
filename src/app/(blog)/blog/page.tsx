@@ -4,22 +4,47 @@ import { FiArrowRight, FiClock, FiArrowLeft } from "react-icons/fi";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Insights | Sunil Karki",
+  title: "Insights & Engineering Guides",
   description:
-    "Practical engineering guides on n8n AI agents, B2B SaaS architecture in Next.js 16, AI automation ROI, and Generative Engine Optimization (GEO).",
+    "Practical engineering guides on Model Context Protocol (MCP), n8n AI agents, Next.js 16 SaaS architecture, AI automation ROI, and GEO.",
   keywords: [
     "AI automation blog",
+    "Model Context Protocol MCP",
     "n8n AI agents",
     "Next.js SaaS architecture",
     "Generative Engine Optimization",
     "AI SEO",
     "Sunil Karki",
   ],
+  openGraph: {
+    title: "Insights & Engineering Guides | Sunil Karki",
+    description:
+      "Practical engineering guides on Model Context Protocol (MCP), n8n AI agents, Next.js 16 SaaS architecture, AI automation ROI, and GEO.",
+    type: "website",
+    locale: "en_US",
+    url: "/blog",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1024,
+        height: 536,
+        alt: "Sunil Karki - Insights & Engineering Guides",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Insights & Engineering Guides | Sunil Karki",
+    description:
+      "Practical engineering guides on Model Context Protocol (MCP), n8n AI agents, Next.js 16 SaaS architecture, AI automation ROI, and GEO.",
+    images: ["/og-image.jpg"],
+  },
   alternates: {
     canonical: "/blog",
     languages: {
       "en-US": "/blog",
       "ne-NP": "/ne/blog",
+      "x-default": "/blog",
     },
   },
 };

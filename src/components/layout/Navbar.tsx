@@ -40,17 +40,17 @@ const Navbar = ({ isReaderMode = false }) => {
         : "bg-transparent pt-6"
         }`}
     >
-      <Container className={`${styles.paddingX} flex justify-between items-center`}>
+      <Container className={`${styles.paddingX} flex justify-between items-center gap-3`}>
         
         {/* Left: Status Pill */}
-        <div className="w-[280px] flex justify-start items-center shrink-0">
+        <div className="lg:w-[240px] flex justify-start items-center shrink-0">
           <Link href="/" onClick={() => { setActive(""); window.scrollTo(0, 0); }}>
-            <div className={`inline-flex items-center gap-3 px-4 py-2 sm:py-2.5 rounded-none border transition-all duration-300 ${isReaderMode ? 'bg-white border-gray-200 text-gray-900 shadow-sm hover:shadow-md' : 'bg-surface/50 border-border text-text-primary hover:bg-surface'}`}>
+            <div className={`inline-flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-1.5 sm:py-2 rounded-none border transition-all duration-300 ${isReaderMode ? 'bg-white border-gray-200 text-gray-900 shadow-sm hover:shadow-md' : 'bg-surface/50 border-border text-text-primary hover:bg-surface'}`}>
               <div className="relative flex justify-center items-center w-2 h-2">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-green-500/50 animate-ping" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
               </div>
-              <span className="text-sm sm:text-base font-medium tracking-tight whitespace-nowrap">Available for Work</span>
+              <span className="text-xs sm:text-sm font-medium tracking-tight whitespace-nowrap">Available for Work</span>
             </div>
           </Link>
         </div>
@@ -93,12 +93,12 @@ const Navbar = ({ isReaderMode = false }) => {
         </ul>
 
         {/* Right: CTA & Theme */}
-        <div className="w-[280px] flex justify-end items-center gap-5 shrink-0">
+        <div className="lg:w-[240px] flex justify-end items-center gap-3 sm:gap-5 shrink-0">
           <ThemeToggle />
           
           <a
             href={isReaderMode ? "/#contact" : "#contact"}
-            className={`hidden sm:flex items-center gap-2 px-6 py-2.5 rounded-none text-sm font-semibold transition-all duration-300 shadow-md hover:scale-[1.02] ${isReaderMode
+            className={`hidden sm:flex items-center gap-2 px-5 py-2 rounded-none text-sm font-semibold whitespace-nowrap transition-all duration-300 shadow-md hover:scale-[1.02] ${isReaderMode
                 ? 'bg-black text-white hover:bg-gray-800 hover:shadow-lg'
                 : 'bg-text-primary text-bg hover:opacity-90 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]'
               }`}
@@ -110,13 +110,15 @@ const Navbar = ({ isReaderMode = false }) => {
           <div className='lg:hidden flex justify-end items-center'>
             <button
               type='button'
+              aria-label={toggle ? 'Close menu' : 'Open menu'}
+              aria-expanded={toggle}
               onClick={() => setToggle(!toggle)}
               className='p-2'
             >
               <Image src={toggle ? close : menu} alt='menu' className='w-6 h-6 object-contain dark:invert' />
             </button>
 
-            <div className={`${!toggle ? "hidden" : "flex"} p-6 ${isReaderMode ? "bg-white border border-gray-200 shadow-xl" : "bg-surface border border-border shadow-xl"} absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}>
+            <div className={`${!toggle ? "hidden" : "flex"} p-6 ${isReaderMode ? "bg-white border border-gray-200 shadow-xl" : "bg-surface border border-border shadow-xl"} absolute top-16 right-4 my-2 min-w-[180px] z-10 rounded-none`}>
               <ul className='list-none flex justify-end items-start flex-1 flex-col gap-4'>
                 {currentLinks.map((nav) => (
                   <li

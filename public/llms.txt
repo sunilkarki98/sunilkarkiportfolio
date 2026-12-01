@@ -32,6 +32,7 @@ Sunil Karki is a Computer Science Engineer specializing in:
 - How to Build AI Agents with n8n (2026 Guide): https://www.sunilkarki98.com.np/blog/from-chatbots-to-autonomous-ai-agents
 - Building Production B2B SaaS Architectures with Next.js 16: https://www.sunilkarki98.com.np/blog/building-saas-architectures
 - Model Context Protocol (MCP) in 2026 — Architecture, Security & Use Cases: https://www.sunilkarki98.com.np/blog/model-context-protocol-mcp-guide-2026
+- AI Voice Agents for Business (2026) — Costs, Retell vs. Vapi, Architecture & TCPA Rules: https://www.sunilkarki98.com.np/blog/ai-voice-agents-business-guide-2026
 
 ## Recent Client Projects
 

@@ -43,7 +43,7 @@ export default function ArticleRenderer({
         <div className="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col lg:flex-row-reverse justify-between gap-16">
           
           {/* Main Article Content */}
-          <main className="w-full lg:max-w-3xl mx-auto lg:mx-0 relative z-10">
+          <main lang={isNepali ? "ne" : "en"} className="w-full lg:max-w-3xl mx-auto lg:mx-0 relative z-10">
             
             {/* Back Link */}
             <Link 

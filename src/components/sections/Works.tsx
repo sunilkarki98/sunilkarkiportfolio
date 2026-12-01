@@ -36,7 +36,7 @@ const Works = () => {
           <span className="text-text-primary/80 text-sm tracking-[0.2em] uppercase font-mono mb-2">
             {`< SELECTED WORK />`}
           </span>
-          <h2 className="font-heading font-bold text-text-primary text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight">
+          <h2 className="font-heading font-semibold text-text-primary text-2xl sm:text-3xl md:text-4xl tracking-tight leading-none">
             My work.
           </h2>
           <p className="text-text-secondary text-sm sm:text-base font-normal mt-2">

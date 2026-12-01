@@ -4,7 +4,7 @@ import { useRef, useEffect, useCallback } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CobeGlobe } from "@/components/ui/CobeGlobe";
-import { decodeText, HERO_LEFT_COMPLETE } from "@/utils/decodeText";
+import { decodeText } from "@/utils/decodeText";
 
 
 
@@ -169,9 +169,9 @@ const Hero = () => {
       // 2 → Right side decode also starts exactly at time 0
       tl.add(() => {
         const words = ["AI", "AUTOMATION", "SOFTWARE"];
-        const durations = [0.9, 0.9, 0.9];
-        const opacities = [0.18, 0.15, 0.16];
-        const staggerDelays = [0, 350, 700]; // 0ms delay for the first word!
+        const durations = [0.7, 0.7, 0.7];
+        const opacities = [0.24, 0.19, 0.21];
+        const staggerDelays = [0, 220, 440]; // crisp cadence without dragging
 
         // Also grab all the wrapper rows so we can fade them in one by one
         const rows = document.querySelectorAll(".hero-editorial");
@@ -184,7 +184,7 @@ const Hero = () => {
                 gsap.to(rows[i], {
                   opacity: 1,
                   y: 0,
-                  duration: 0.6,
+                  duration: 0.5,
                   ease: "power2.out",
                 });
               }
@@ -197,39 +197,16 @@ const Hero = () => {
                 () => {
                   if (i === words.length - 1) {
                     setMagneticActive(true);
-                    // Fade in the final metadata row after everything finishes
+                    // Fade in location metadata cleanly without extra scramble noise
                     if (rows[3]) {
                       gsap.to(rows[3], {
                         opacity: 1,
                         y: 0,
-                        duration: 0.4,
+                        duration: 0.45,
                         ease: "power2.out",
                       });
-
-                      const meta1 = rows[3].querySelector(".meta-decode-1") as HTMLElement;
-                      const meta2 = rows[3].querySelector(".meta-decode-2") as HTMLElement;
-
-                      // Both metadata strings decode simultaneously — no serial
-                      // setTimeout gap, which also removes an uncancellable
-                      // leaked timer that could fire after unmount.
-                      if (meta1) {
-                        const cleanup1 = decodeText(meta1, "BASED IN NEPAL", 0.5, 1, () => {
-                          if (sectionRef.current) {
-                            const icon = sectionRef.current.querySelector(".meta-icon-1");
-                            if (icon) gsap.to(icon, { opacity: 1, duration: 0.4 });
-                          }
-                        });
-                        cleanups.push(cleanup1);
-                      }
-                      if (meta2) {
-                        const cleanup2 = decodeText(meta2, "AVAILABLE WORLDWIDE", 0.6, 1, () => {
-                          if (sectionRef.current) {
-                            const icon = sectionRef.current.querySelector(".meta-icon-2");
-                            if (icon) gsap.to(icon, { opacity: 1, duration: 0.4 });
-                          }
-                        });
-                        cleanups.push(cleanup2);
-                      }
+                      const metaEls = rows[3].querySelectorAll(".meta-decode-1, .meta-decode-2, .meta-icon-1, .meta-icon-2");
+                      gsap.to(metaEls, { opacity: 1, duration: 0.4 });
                     }
                   }
                 }
@@ -241,7 +218,7 @@ const Hero = () => {
         });
       }, 0); // Start at absolute 0 time!
 
-      // Scroll parallax — subtle depth between left and right
+      // Scroll parallax — subtle depth without dimming CTAs aggressively
       ScrollTrigger.create({
         trigger: sectionRef.current,
         start: "top top",
@@ -255,14 +232,14 @@ const Hero = () => {
           const p = self.progress;
           if (leftContent) {
             gsap.set(leftContent, {
-              y: p * -50,
-              opacity: 1 - p * 0.5,
+              y: p * -35,
+              opacity: 1 - p * 0.2,
             });
           }
           if (rightContent) {
             gsap.set(rightContent, {
-              y: p * -25,
-              opacity: 1 - p * 0.3,
+              y: p * -20,
+              opacity: 1 - p * 0.15,
             });
           }
         },
@@ -295,7 +272,7 @@ const Hero = () => {
             <div
               className="hero-axis relative w-px bg-border mt-1.5"
               style={{
-                height: "clamp(200px, 38vh, 360px)",
+                height: "clamp(160px, 32vh, 320px)",
                 transformOrigin: "top",
                 transform: "scaleY(0)",
               }}
@@ -371,20 +348,12 @@ const Hero = () => {
           className="hero-right-content lg:w-[45%] relative lg:self-center hidden lg:block cursor-crosshair"
         >
           <div className="flex flex-col items-end text-right select-none">
-            {/* Row 1: 001 — AI */}
+            {/* Row 1: AI */}
             <div
               className="hero-editorial flex items-baseline gap-3"
               style={{ opacity: 0, transform: "translateY(16px)" }}
               data-hero
             >
-              <span
-                className="text-text-muted/80 text-[11px] tracking-[0.15em] cursor-crosshair"
-                style={{ fontFamily: "var(--font-mono)" }}
-                onMouseEnter={(e) => decodeText(e.currentTarget, "001", 0.4, 0.8)}
-              >
-                001
-              </span>
-              <span className="w-6 h-px bg-border inline-block -translate-y-0.5" />
               <span
                 ref={(el) => {
                   decodeRefs.current[0] = el;
@@ -401,20 +370,12 @@ const Hero = () => {
               </span>
             </div>
 
-            {/* Row 2: 002 — AUTOMATION */}
+            {/* Row 2: AUTOMATION */}
             <div
               className="hero-editorial flex items-baseline gap-3 -mt-1 xl:-mt-2"
               style={{ opacity: 0, transform: "translateY(16px)" }}
               data-hero
             >
-              <span
-                className="text-text-muted/80 text-[11px] tracking-[0.15em] cursor-crosshair"
-                style={{ fontFamily: "var(--font-mono)" }}
-                onMouseEnter={(e) => decodeText(e.currentTarget, "002", 0.4, 0.8)}
-              >
-                002
-              </span>
-              <span className="w-10 h-px bg-border inline-block -translate-y-0.5" />
               <span
                 ref={(el) => {
                   decodeRefs.current[1] = el;
@@ -431,20 +392,12 @@ const Hero = () => {
               </span>
             </div>
 
-            {/* Row 3: 003 — SOFTWARE */}
+            {/* Row 3: SOFTWARE */}
             <div
               className="hero-editorial flex items-baseline gap-3 -mt-0.5 xl:-mt-1"
               style={{ opacity: 0, transform: "translateY(16px)" }}
               data-hero
             >
-              <span
-                className="text-text-muted/80 text-[11px] tracking-[0.15em] cursor-crosshair"
-                style={{ fontFamily: "var(--font-mono)" }}
-                onMouseEnter={(e) => decodeText(e.currentTarget, "003", 0.4, 0.8)}
-              >
-                003
-              </span>
-              <span className="w-14 h-px bg-border inline-block -translate-y-0.5" />
               <span
                 ref={(el) => {
                   decodeRefs.current[2] = el;
@@ -472,40 +425,16 @@ const Hero = () => {
                 className="text-text-secondary text-[12px] tracking-[0.18em] uppercase flex items-center"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
-                <span
-                  className="flex items-center gap-2 cursor-crosshair transition-all duration-300 hover:text-text-primary group"
-                  onMouseEnter={(e) => {
-                    const icon = e.currentTarget.querySelector(".meta-icon-1");
-                    if (icon) gsap.to(icon, { opacity: 0, duration: 0.1 });
-                    const target = e.currentTarget.querySelector(".meta-decode-1") as HTMLElement;
-                    if (target) {
-                      decodeText(target, "BASED IN NEPAL", 0.4, 1, () => {
-                        if (icon) gsap.to(icon, { opacity: 1, duration: 0.3 });
-                      });
-                    }
-                  }}
-                >
-                  <span className="meta-decode-1 inline-block min-w-[125px]" style={{ opacity: 0 }}>BASED IN NEPAL</span>
-                  <span className="meta-icon-1 text-[20px] group-hover:scale-110 transition-transform opacity-0">🇳🇵</span>
+                <span className="flex items-center gap-2 transition-colors duration-300 hover:text-text-primary">
+                  <span className="meta-decode-1 inline-block" style={{ opacity: 0 }}>BASED IN NEPAL</span>
+                  <span className="meta-icon-1 text-[18px]" style={{ opacity: 0 }}>🇳🇵</span>
                 </span>
 
                 <span className="mx-4 opacity-30 text-border">|</span>
 
-                <span
-                  className="flex items-center gap-2 cursor-crosshair transition-all duration-300 hover:text-text-primary group"
-                  onMouseEnter={(e) => {
-                    const icon = e.currentTarget.querySelector(".meta-icon-2");
-                    if (icon) gsap.to(icon, { opacity: 0, duration: 0.1 });
-                    const target = e.currentTarget.querySelector(".meta-decode-2") as HTMLElement;
-                    if (target) {
-                      decodeText(target, "AVAILABLE WORLDWIDE", 0.5, 1, () => {
-                        if (icon) gsap.to(icon, { opacity: 1, duration: 0.3 });
-                      });
-                    }
-                  }}
-                >
-                  <span className="meta-decode-2 inline-block min-w-[175px]" style={{ opacity: 0 }}>AVAILABLE WORLDWIDE</span>
-                  <div className="meta-icon-2 opacity-100">
+                <span className="flex items-center gap-2 transition-colors duration-300 hover:text-text-primary">
+                  <span className="meta-decode-2 inline-block" style={{ opacity: 0 }}>AVAILABLE WORLDWIDE</span>
+                  <div className="meta-icon-2" style={{ opacity: 0 }}>
                     <CobeGlobe size={24} />
                   </div>
                 </span>
@@ -515,15 +444,15 @@ const Hero = () => {
         </div>
 
         {/* ── Mobile metadata ── */}
-        <div className="hero-right-content lg:hidden w-full mt-2 select-none">
+        <div className="hero-right-content lg:hidden w-full -mt-4 select-none">
           <div className="flex items-center gap-3 ml-8 sm:ml-9">
             <span className="w-6 h-px bg-border" />
             <span
-              className="hero-editorial text-text-muted/30 text-[10px] tracking-[0.18em] uppercase"
+              className="hero-editorial text-text-secondary text-[11px] tracking-[0.16em] uppercase"
               style={{ opacity: 0, fontFamily: "var(--font-mono)" }}
               data-hero
             >
-              AI · Automation · Software
+              AI · Automation · Based in Nepal
             </span>
             <span className="flex-1 h-px bg-border/50" />
           </div>

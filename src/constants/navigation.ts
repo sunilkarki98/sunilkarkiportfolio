@@ -1,9 +1,9 @@
 import { NavLink } from "@/types";
 
 export const navLinks: NavLink[] = [
-  { id: "work", title: "Work", count: "20" },
-  { id: "about", title: "Service", count: "5" },
-  { id: "experience", title: "Experience", count: "3y+" },
+  { id: "about", title: "Services", count: "5" },
+  { id: "work", title: "Work", count: "7" },
+  { id: "insights", title: "Insights", count: "" },
   { id: "contact", title: "Contact", count: "" },
 ];
 

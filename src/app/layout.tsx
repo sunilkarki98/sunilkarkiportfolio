@@ -28,13 +28,13 @@ const SITE_URL = "https://www.sunilkarki98.com.np";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Sunil Karki | Computer Science Engineer",
+    default: "Sunil Karki | AI Automation & Full-Stack Engineer",
     template: "%s | Sunil Karki",
   },
-  description: "Portfolio of Sunil Karki, an expert in AI automation, AI Chatbot development, n8n low-code workflows, and Full Stack web applications.",
+  description: "Portfolio of Sunil Karki — AI automation specialist and full-stack engineer building AI agents, n8n workflows, RAG pipelines, and Next.js web apps.",
   keywords: [
     "AI developer", "full stack developer", "n8n automation", "AI chatbot",
-    "Next.js developer", "React developer", "Sunil Karki",
+    "Next.js developer", "React developer", "Sunil Karki", "Agentic AI",
   ],
   authors: [{ name: "Sunil Karki", url: SITE_URL }],
   creator: "Sunil Karki",
@@ -43,21 +43,21 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: "Sunil Karki",
-    title: "Sunil Karki | Computer Science Engineer",
-    description: "Portfolio of Sunil Karki, an expert in AI automation, AI Chatbot development, n8n low-code workflows, and Full Stack web applications.",
+    title: "Sunil Karki | AI Automation & Full-Stack Engineer",
+    description: "Portfolio of Sunil Karki — AI automation specialist and full-stack engineer building AI agents, n8n workflows, RAG pipelines, and Next.js web apps.",
     images: [
       {
         url: "/og-image.jpg",
-        width: 800,
-        height: 600,
-        alt: "Sunil Karki - Computer Science Engineer",
+        width: 1024,
+        height: 536,
+        alt: "Sunil Karki - AI Automation & Full-Stack Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sunil Karki | Computer Science Engineer",
-    description: "Portfolio of Sunil Karki, an expert in AI automation, AI Chatbot development, n8n low-code workflows, and Full Stack web applications.",
+    title: "Sunil Karki | AI Automation & Full-Stack Engineer",
+    description: "Portfolio of Sunil Karki — AI automation specialist and full-stack engineer building AI agents, n8n workflows, RAG pipelines, and Next.js web apps.",
     images: ["/og-image.jpg"],
   },
   alternates: {

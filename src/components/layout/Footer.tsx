@@ -50,7 +50,7 @@ const Footer = () => {
         {/* Bottom Copyright */}
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-border text-xs text-text-muted gap-4 font-mono tracking-wider uppercase">
           <p>&copy; {new Date().getFullYear()} Sunil Karki</p>
-          <p>Designed & built with precision.</p>
+          <p>Kathmandu, Nepal &middot; Available worldwide</p>
         </div>
 
       </div>

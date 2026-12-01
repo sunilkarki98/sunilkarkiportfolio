@@ -28,6 +28,22 @@ export default function robots() {
         allow: '/',
       },
       {
+        userAgent: 'Claude-SearchBot',
+        allow: '/',
+      },
+      {
+        userAgent: 'Claude-User',
+        allow: '/',
+      },
+      {
+        userAgent: 'Perplexity-User',
+        allow: '/',
+      },
+      {
+        userAgent: 'Google-Extended',
+        allow: '/',
+      },
+      {
         userAgent: 'Applebot-Extended',
         allow: '/',
       },

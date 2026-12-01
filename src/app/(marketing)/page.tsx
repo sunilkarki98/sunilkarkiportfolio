@@ -7,7 +7,7 @@ import Contact from "@/components/sections/Contact";
 export default function Home() {
 
   return (
-    <div className='relative z-0 bg-bg'>
+    <main className='relative z-0 bg-bg'>
       
       <Hero />
       <About />
@@ -16,6 +16,6 @@ export default function Home() {
       <Suspense fallback={null}>
         <Insights />
       </Suspense>
-    </div>
+    </main>
   );
 }

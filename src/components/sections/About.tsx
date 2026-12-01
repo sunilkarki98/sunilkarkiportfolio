@@ -7,20 +7,23 @@ import { FiArrowRight } from "react-icons/fi";
 import { services, technologies, techCategories } from "@/constants";
 import { TechCategory } from "@/types";
 import { Container } from "@/components/ui/Container";
-import { decodeText, HERO_LEFT_COMPLETE } from "@/utils/decodeText";
+import { decodeText } from "@/utils/decodeText";
 
 gsap.registerPlugin(ScrollTrigger);
 
 // ─── Workflow Visualizer ──────────────────────────────────
 const WorkflowVisualizer = ({ steps }: { steps: string[] }) => (
-  <div className="flex items-center gap-0 flex-wrap mt-6">
+  <div className="mt-4 pt-3 border-t border-border/60 flex items-center gap-1.5 flex-wrap">
+    <span className="font-mono text-[11px] tracking-widest text-text-muted uppercase mr-1.5">
+      Flow:
+    </span>
     {steps.map((step, i) => (
-      <div key={step} className="flex items-center">
-        <div className="px-3 py-1.5 border border-border bg-surface/50 font-mono text-xs tracking-wider text-text-primary uppercase">
+      <div key={step} className="flex items-center gap-1.5">
+        <span className="font-mono text-xs text-text-primary/90">
           {step}
-        </div>
+        </span>
         {i < steps.length - 1 && (
-          <div className="w-6 h-px bg-border flex-none" />
+          <FiArrowRight className="w-3 h-3 text-text-muted flex-none" aria-hidden="true" />
         )}
       </div>
     ))}
@@ -142,8 +145,6 @@ const TechGrid = ({
 const About = () => {
   const containerRef = useRef<HTMLElement>(null);
   const subtitleRef = useRef<HTMLSpanElement>(null);
-  const capsRef = useRef<HTMLSpanElement>(null);
-  const tagsRef = useRef<HTMLSpanElement>(null);
   const [activeCapability, setActiveCapability] = useState(0);
   const [techFilter, setTechFilter] = useState<TechCategory | "All">("All");
   const isFirstFilterRender = useRef(true);
@@ -221,33 +222,19 @@ const About = () => {
           duration: 0.6,
         }, 1.0);
 
-        // Step 5: Metadata row reveals
+        // Step 5: Metadata row reveals cleanly (no extra scramble noise)
         tl.to(".about-meta", {
           opacity: 1,
           y: 0,
           duration: 0.5,
-        }, 1.3);
-
-        // Metadata 1: '< Capabilities />' decodes
-        tl.add(() => {
-          if (capsRef.current) {
-            cleanups.push(decodeText(capsRef.current, "< CAPABILITIES />", 1.2, 1));
-          }
-        }, 1.3);
-
-        // Metadata 2: 'BUILD • AUTOMATE • GROW' decodes slightly later
-        tl.add(() => {
-          if (tagsRef.current) {
-            cleanups.push(decodeText(tagsRef.current, "BUILD • AUTOMATE • GROW", 1.5, 1));
-          }
-        }, 1.7);
+        }, 1.2);
 
         // Step 6: Two-column content reveals
         tl.to(".about-columns", {
           opacity: 1,
           y: 0,
           duration: 0.6,
-        }, 1.5);
+        }, 1.35);
       }, containerRef);
 
       cleanups.push(() => ctx.revert());
@@ -384,9 +371,9 @@ const About = () => {
         </p>
 
         {/* Metadata */}
-        <div className="about-meta flex items-center gap-4 mt-6" style={{ opacity: 0, transform: "translateY(12px)" }}>
-          <span ref={capsRef} className="serial-number min-w-[125px]">{"< CAPABILITIES />"}</span>
-          <span ref={tagsRef} className="font-mono text-xs tracking-[0.3em] text-text-muted uppercase min-w-[300px]">
+        <div className="about-meta flex flex-wrap items-center gap-x-4 gap-y-2 mt-6" style={{ opacity: 0, transform: "translateY(12px)" }}>
+          <span className="serial-number">{"< CAPABILITIES />"}</span>
+          <span className="font-mono text-xs tracking-[0.25em] text-text-muted uppercase">
             BUILD &bull; AUTOMATE &bull; GROW
           </span>
         </div>
@@ -428,12 +415,12 @@ const About = () => {
                 <button
                   key={cat}
                   onClick={() => setTechFilter(cat)}
-                  className={`font-mono text-xs sm:text-sm font-medium tracking-widest uppercase px-3 sm:px-4 py-2 transition-all duration-200 outline-none focus-visible:ring-1 focus-visible:ring-text-primary/30 ${techFilter === cat
+                  className={`font-mono text-xs font-medium tracking-wider uppercase px-2.5 py-1.5 whitespace-nowrap transition-all duration-200 outline-none focus-visible:ring-1 focus-visible:ring-text-primary/30 ${techFilter === cat
                     ? "text-text-primary bg-surface border border-border"
                     : "text-text-muted hover:text-text-primary border border-transparent"
                     }`}
                 >
-                  {cat === "AI & Automation" ? "AI & Infra" : cat}
+                  {cat === "AI & Automation" ? "AI" : cat === "Infrastructure" ? "Infra" : cat}
                 </button>
               ))}
             </div>
