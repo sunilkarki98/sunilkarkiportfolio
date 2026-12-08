@@ -7,6 +7,7 @@ const ContactFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Invalid email address"),
   phone: z.string().optional(),
+  countryCode: z.string().regex(/^\+\d{1,4}$/).optional(),
   service: z.string().optional(),
   budget: z.string().optional(),
   message: z.string().min(10, "Message must be at least 10 characters"),
@@ -30,6 +31,9 @@ export async function sendEmailAction(formData: unknown) {
   }
 
   const validatedData = validationResult.data;
+  const phone = validatedData.phone
+    ? `${validatedData.countryCode || ""} ${validatedData.phone}`.trim()
+    : "N/A";
 
   // 3. Process the fully validated, strictly typed data
   const serviceId = process.env.EMAILJS_SERVICE_ID;
@@ -56,7 +60,7 @@ export async function sendEmailAction(formData: unknown) {
           to_name: "Sunil Karki",
           from_email: validatedData.email,
           to_email: contactEmail,
-          message: `Phone: ${validatedData.phone || 'N/A'}\nService: ${validatedData.service || 'N/A'}\nBudget: ${validatedData.budget || 'N/A'}\n\n${validatedData.message}`,
+          message: `Phone: ${phone}\nService: ${validatedData.service || 'N/A'}\nBudget: ${validatedData.budget || 'N/A'}\n\n${validatedData.message}`,
         },
       }),
     });

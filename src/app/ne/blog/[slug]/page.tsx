@@ -38,10 +38,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: `/ne/blog/${slug}`,
       images: [
         {
-          url: "/og-image.jpg",
-          width: 1024,
-          height: 536,
-          alt: post.frontmatter.title,
+          url: `/ne/blog/${slug}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: `English title card for ${post.frontmatter.title}`,
         },
       ],
     },
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: "summary_large_image",
       title: post.frontmatter.title,
       description: post.frontmatter.summary,
-      images: ["/og-image.jpg"],
+      images: [`/ne/blog/${slug}/opengraph-image`],
     },
     alternates: {
       canonical: `/ne/blog/${slug}`,
@@ -92,7 +92,7 @@ export default async function BlogPost({ params }: PageProps) {
       name: frontmatter.author || "Sunil Karki",
       url: SITE_URL,
     },
-    image: `${SITE_URL}/og-image.jpg`,
+    image: `${SITE_URL}/ne/blog/${slug}/opengraph-image`,
     publisher: {
       "@type": "Organization",
       name: "Sunil Karki",

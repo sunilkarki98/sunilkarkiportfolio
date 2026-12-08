@@ -16,7 +16,7 @@ const initialFormState = {
   name: "",
   email: "",
   phone: "",
-  countryCode: "+1",
+  countryCode: "+977",
   message: "",
   honeypot: "",
 };

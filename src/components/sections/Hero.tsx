@@ -144,6 +144,22 @@ const Hero = () => {
     const cleanups: (() => void)[] = [];
 
     const ctx = gsap.context(() => {
+      gsap.set(".hero-status", { opacity: 0, scale: 0 });
+      gsap.set(".hero-role", { opacity: 0, y: 8 });
+      gsap.set(".role-char", { opacity: 0 });
+      gsap.set(".hero-name-line", { clipPath: "inset(0 0 100% 0)" });
+      gsap.set(".hero-copy, .hero-cta", { opacity: 0, y: 10 });
+
+      const editorialRows = rightFieldRef.current?.querySelectorAll(".hero-editorial");
+      const metadata = rightFieldRef.current?.querySelectorAll(
+        ".meta-decode-1, .meta-decode-2, .meta-icon-1, .meta-icon-2"
+      );
+      if (editorialRows) gsap.set(editorialRows, { opacity: 0, y: 16 });
+      if (metadata) gsap.set(metadata, { opacity: 0 });
+      decodeRefs.current.forEach((el) => {
+        if (el) gsap.set(el, { opacity: 0 });
+      });
+
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
       // Start everything simultaneously at time 0
@@ -174,7 +190,8 @@ const Hero = () => {
         const staggerDelays = [0, 220, 440]; // crisp cadence without dragging
 
         // Also grab all the wrapper rows so we can fade them in one by one
-        const rows = document.querySelectorAll(".hero-editorial");
+        const rows = rightFieldRef.current?.querySelectorAll(".hero-editorial");
+        if (!rows) return;
 
         decodeRefs.current.forEach((el, i) => {
           if (el) {
@@ -288,11 +305,10 @@ const Hero = () => {
           <div className="flex flex-col">
             <span
               className="hero-role text-text-muted text-[13px] sm:text-[14px] font-semibold tracking-[0.2em] uppercase mb-5 sm:mb-6 flex"
-              style={{ opacity: 0, transform: "translateY(8px)" }}
               data-hero
             >
               {"Software Engineer_".split("").map((char, i) => (
-                <span key={i} className="role-char inline-block" style={{ opacity: 0 }}>
+                <span key={i} className="role-char inline-block">
                   {char === " " ? "\u00A0" : char}
                 </span>
               ))}
@@ -301,19 +317,22 @@ const Hero = () => {
             <h1 className="font-heading font-black tracking-[-0.03em] leading-[0.88]">
               <span
                 className="hero-name-line block text-text-primary whitespace-nowrap"
-                style={{
-                  fontSize: "clamp(2.8rem, 6.5vw, 5.2rem)",
-                  clipPath: "inset(0 0 100% 0)",
-                }}
+                style={{ fontSize: "clamp(2.8rem, 6.5vw, 5.2rem)" }}
                 data-hero
               >
                 <span className="text-transparent" style={{ WebkitTextStroke: "1.5px var(--color-text-primary)" }}>SUNIL</span> KARKI
+              </span>
+              <span
+                className="hero-name-line block text-text-secondary font-semibold tracking-tight leading-tight mt-4"
+                style={{ fontSize: "clamp(1.05rem, 2vw, 1.5rem)" }}
+                data-hero
+              >
+                AI Automation &amp; Full-Stack Engineer
               </span>
             </h1>
 
             <p
               className="hero-copy text-text-secondary text-[15px] sm:text-base lg:text-[17px] font-normal leading-relaxed mt-5 sm:mt-6 max-w-[26rem]"
-              style={{ opacity: 0, transform: "translateY(12px)" }}
               data-hero
             >
               I build AI‑powered software, automation systems, and high‑performance web applications.
@@ -324,7 +343,6 @@ const Hero = () => {
                 href="#contact"
                 aria-label="Book a free strategy call"
                 className="hero-cta btn-primary px-7 sm:px-8 py-3"
-                style={{ opacity: 0, transform: "translateY(10px)" }}
                 data-hero
               >
                 Book a Free Call
@@ -333,7 +351,6 @@ const Hero = () => {
                 href="#work"
                 aria-label="See results I've delivered"
                 className="hero-cta btn-secondary px-7 sm:px-8 py-3"
-                style={{ opacity: 0, transform: "translateY(10px)" }}
                 data-hero
               >
                 See My Results
@@ -351,7 +368,6 @@ const Hero = () => {
             {/* Row 1: AI */}
             <div
               className="hero-editorial flex items-baseline gap-3"
-              style={{ opacity: 0, transform: "translateY(16px)" }}
               data-hero
             >
               <span
@@ -362,18 +378,16 @@ const Hero = () => {
                 className="font-heading font-black leading-[0.85] tracking-[-0.02em] whitespace-nowrap will-change-transform"
                 style={{
                   fontSize: "clamp(3.5rem, 8vw, 7rem)",
-                  opacity: 0,
                   color: "var(--color-text-primary)",
                 }}
               >
-                {"\u00A0\u00A0"}
+                {"AI"}
               </span>
             </div>
 
             {/* Row 2: AUTOMATION */}
             <div
               className="hero-editorial flex items-baseline gap-3 -mt-1 xl:-mt-2"
-              style={{ opacity: 0, transform: "translateY(16px)" }}
               data-hero
             >
               <span
@@ -384,18 +398,16 @@ const Hero = () => {
                 className="font-heading font-black leading-[0.9] tracking-[-0.01em] whitespace-nowrap will-change-transform"
                 style={{
                   fontSize: "clamp(2.2rem, 4.5vw, 3.5rem)",
-                  opacity: 0,
                   color: "var(--color-text-primary)",
                 }}
               >
-                {"\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0"}
+                {"AUTOMATION"}
               </span>
             </div>
 
             {/* Row 3: SOFTWARE */}
             <div
               className="hero-editorial flex items-baseline gap-3 -mt-0.5 xl:-mt-1"
-              style={{ opacity: 0, transform: "translateY(16px)" }}
               data-hero
             >
               <span
@@ -406,18 +418,16 @@ const Hero = () => {
                 className="font-heading font-black leading-[0.85] tracking-[-0.02em] whitespace-nowrap will-change-transform"
                 style={{
                   fontSize: "clamp(2.8rem, 6vw, 5rem)",
-                  opacity: 0,
                   color: "var(--color-text-primary)",
                 }}
               >
-                {"\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0"}
+                {"SOFTWARE"}
               </span>
             </div>
 
             {/* Row 4: Metadata — BASED IN NEPAL · AVAILABLE WORLDWIDE */}
             <div
               className="hero-editorial flex items-center gap-4 mt-6 xl:mt-8"
-              style={{ opacity: 0, transform: "translateY(16px)" }}
               data-hero
             >
               <span className="w-12 h-px bg-border" />
@@ -426,15 +436,15 @@ const Hero = () => {
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 <span className="flex items-center gap-2 transition-colors duration-300 hover:text-text-primary">
-                  <span className="meta-decode-1 inline-block" style={{ opacity: 0 }}>BASED IN NEPAL</span>
-                  <span className="meta-icon-1 text-[18px]" style={{ opacity: 0 }}>🇳🇵</span>
+                  <span className="meta-decode-1 inline-block">BASED IN NEPAL</span>
+                  <span className="meta-icon-1 text-[18px]">🇳🇵</span>
                 </span>
 
                 <span className="mx-4 opacity-30 text-border">|</span>
 
                 <span className="flex items-center gap-2 transition-colors duration-300 hover:text-text-primary">
-                  <span className="meta-decode-2 inline-block" style={{ opacity: 0 }}>AVAILABLE WORLDWIDE</span>
-                  <div className="meta-icon-2" style={{ opacity: 0 }}>
+                  <span className="meta-decode-2 inline-block">AVAILABLE WORLDWIDE</span>
+                  <div className="meta-icon-2">
                     <CobeGlobe size={24} />
                   </div>
                 </span>
@@ -449,7 +459,7 @@ const Hero = () => {
             <span className="w-6 h-px bg-border" />
             <span
               className="hero-editorial text-text-secondary text-[11px] tracking-[0.16em] uppercase"
-              style={{ opacity: 0, fontFamily: "var(--font-mono)" }}
+              style={{ fontFamily: "var(--font-mono)" }}
               data-hero
             >
               AI · Automation · Based in Nepal

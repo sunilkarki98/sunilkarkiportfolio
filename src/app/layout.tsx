@@ -4,6 +4,7 @@ import ScrollProgressBar from "@/components/ui/ScrollProgressBar";
 import { Metadata } from "next";
 import { Inter, Outfit, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { DocumentLanguage } from "@/components/providers/DocumentLanguage";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -106,6 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="bg-bg text-text-primary font-sans antialiased transition-colors duration-300">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+          <DocumentLanguage />
           <ScrollProgressBar />
           <div id="root">{children}</div>
           <Analytics />

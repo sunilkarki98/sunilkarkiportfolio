@@ -12,33 +12,41 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   };
 
+  const [postsEn, postsNe] = await Promise.all([
+    getAllPosts('blog', 'en'),
+    getAllPosts('blog', 'ne'),
+  ]);
+
+  const latestModified = (posts: Awaited<ReturnType<typeof getAllPosts>>) =>
+    posts.reduce<Date | undefined>((latest, post) => {
+      const modified = new Date(post.frontmatter.updated || post.frontmatter.date);
+      return !latest || modified > latest ? modified : latest;
+    }, undefined);
+
+  const latestEnUpdate = latestModified(postsEn);
+  const latestNeUpdate = latestModified(postsNe);
+
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: SITE_URL,
-      lastModified: new Date('2026-12-01'),
       changeFrequency: 'monthly',
       priority: 1.0,
     },
     {
       url: `${SITE_URL}/blog`,
-      lastModified: new Date('2026-11-30'),
+      ...(latestEnUpdate ? { lastModified: latestEnUpdate } : {}),
       changeFrequency: 'weekly',
       priority: 0.9,
       alternates: blogAlternates,
     },
     {
       url: `${SITE_URL}/ne/blog`,
-      lastModified: new Date('2026-11-30'),
+      ...(latestNeUpdate ? { lastModified: latestNeUpdate } : {}),
       changeFrequency: 'weekly',
       priority: 0.8,
       alternates: blogAlternates,
     },
   ];
-
-  const [postsEn, postsNe] = await Promise.all([
-    getAllPosts('blog', 'en'),
-    getAllPosts('blog', 'ne'),
-  ]);
 
   const neSlugs = new Set(postsNe.map((p) => p.slug));
   const enSlugs = new Set(postsEn.map((p) => p.slug));

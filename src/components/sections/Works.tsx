@@ -11,6 +11,8 @@ const Works = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeProject = projects[activeIndex];
   const totalProjects = projects.length;
+  const projectUrl = activeProject.live_link || activeProject.github_link;
+  const isGithubProfile = projectUrl.includes("github.com/sunilkarki98");
   
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -125,12 +127,12 @@ const Works = () => {
           
           <div className="mt-6">
              <a
-                href={activeProject.live_link || activeProject.github_link}
+                href={projectUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 text-xs text-text-primary/70 hover:text-text-primary transition-colors uppercase tracking-widest font-mono"
               >
-                View Live Project <FiArrowRight className="w-3.5 h-3.5" />
+                {isGithubProfile ? "View GitHub profile" : "View Live Project"} <FiArrowRight className="w-3.5 h-3.5" />
               </a>
           </div>
         </div>
