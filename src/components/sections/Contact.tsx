@@ -133,7 +133,7 @@ const Contact: React.FC = () => {
 
                   <p className="text-text-secondary leading-relaxed mb-8 text-sm font-normal">
                     Whether you have a question, a project in mind, or just want to say hi,
-                    I&apos;ll try my best to get back to you within 24 hours.
+                    I&apos;ll try my best to get back to you soon.
                   </p>
 
                   <div className="mb-12">

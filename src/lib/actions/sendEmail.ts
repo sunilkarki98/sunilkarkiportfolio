@@ -18,7 +18,7 @@ export async function sendEmailAction(formData: unknown) {
   // Honeypot check
   if (typeof formData === 'object' && formData !== null && 'honeypot' in formData && (formData as any).honeypot) {
     console.warn("Spam blocked by honeypot");
-    return { success: true, message: "Thanks! I'll get back to you within 24 hours." };
+    return { success: true, message: "Thanks! I'll get back to you soon." };
   }
 
   // 2. Validate the incoming data against the Zod schema
@@ -39,11 +39,20 @@ export async function sendEmailAction(formData: unknown) {
   const serviceId = process.env.EMAILJS_SERVICE_ID;
   const templateId = process.env.EMAILJS_TEMPLATE_ID;
   const publicKey = process.env.EMAILJS_PUBLIC_KEY;
+  const privateKey = process.env.EMAILJS_PRIVATE_KEY;
   const contactEmail = process.env.CONTACT_EMAIL || "suneelkarkee98@gmail.com";
 
-  if (!serviceId || !templateId || !publicKey) {
+  if (!serviceId || !templateId || !publicKey || !privateKey) {
     return { success: false, message: "Server misconfiguration. Please try again later." };
   }
+
+  const request = [
+    `Phone: ${phone}`,
+    `Service: ${validatedData.service || "N/A"}`,
+    `Budget: ${validatedData.budget || "N/A"}`,
+    "",
+    validatedData.message,
+  ].join("\n");
 
   try {
     const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
@@ -55,18 +64,23 @@ export async function sendEmailAction(formData: unknown) {
         service_id: serviceId,
         template_id: templateId,
         user_id: publicKey,
+        accessToken: privateKey,
         template_params: {
+          name: validatedData.name,
+          request,
           from_name: validatedData.name,
           to_name: "Sunil Karki",
           from_email: validatedData.email,
+          phone,
           to_email: contactEmail,
-          message: `Phone: ${phone}\nService: ${validatedData.service || 'N/A'}\nBudget: ${validatedData.budget || 'N/A'}\n\n${validatedData.message}`,
+          to_message: validatedData.message,
+          message: request,
         },
       }),
     });
 
     if (response.ok) {
-      return { success: true, message: "Thanks! I'll get back to you within 24 hours." };
+      return { success: true, message: "Thanks! I'll get back to you soon." };
     } else {
       const errorText = await response.text();
       console.error("EmailJS API Error:", errorText);

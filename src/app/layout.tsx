@@ -1,5 +1,6 @@
 import "../index.css";
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import ScrollProgressBar from "@/components/ui/ScrollProgressBar";
 import { Metadata } from "next";
 import { Inter, Outfit, JetBrains_Mono } from "next/font/google";
